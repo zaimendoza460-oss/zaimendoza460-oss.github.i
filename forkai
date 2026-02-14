@@ -1,0 +1,188 @@
+<p>&lt;!DOCTYPE html&gt;</p>
+<p>&lt;html lang="en"&gt;</p>
+<p>&lt;head&gt;</p>
+<p>&lt;meta charset="UTF-8"&gt;</p>
+<p>&lt;title&gt;Do You Love Me?&lt;/title&gt;</p>
+<p>&lt;link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet"&gt;</p>
+<p>&lt;style&gt;</p>
+<p>body {</p>
+<p>margin: 0;</p>
+<p>height: 100vh;</p>
+<p>display: flex;</p>
+<p>flex-direction: column;</p>
+<p>justify-content: center;</p>
+<p>align-items: center;</p>
+<p>font-family: 'Poppins', sans-serif;</p>
+<p>background: linear-gradient(135deg, #ffdde1, #fad0c4);</p>
+<p>overflow: hidden;</p>
+<p>text-align: center;</p>
+<p>}</p>
+<p>h1 {</p>
+<p>margin: 20px 0;</p>
+<p>color: #ff4d88;</p>
+<p>font-size: 2.5em;</p>
+<p>animation: floatText 2s infinite alternate;</p>
+<p>}</p>
+<p>#cat {</p>
+<p>width: 250px;</p>
+<p>border-radius: 20px;</p>
+<p>margin-top: 20px;</p>
+<p>animation: floatCat 3s infinite alternate;</p>
+<p>}</p>
+<p>@keyframes floatCat {</p>
+<p>0% { transform: translateY(0px); }</p>
+<p>100% { transform: translateY(-15px); }</p>
+<p>}</p>
+<p>@keyframes floatText {</p>
+<p>0% { transform: translateY(0px); }</p>
+<p>100% { transform: translateY(-10px); }</p>
+<p>}</p>
+<p>#buttonContainer {</p>
+<p>display: flex;</p>
+<p>justify-content: center;</p>
+<p>margin-top: 20px;</p>
+<p>gap: 15px;</p>
+<p>position: relative;</p>
+<p>}</p>
+<p>.btn {</p>
+<p>padding: 12px 30px;</p>
+<p>font-size: 18px;</p>
+<p>border: none;</p>
+<p>border-radius: 30px;</p>
+<p>cursor: pointer;</p>
+<p>font-weight: 600;</p>
+<p>transition: 0.3s;</p>
+<p>}</p>
+<p>#yesBtn {</p>
+<p>background: white;</p>
+<p>color: #ff4d88;</p>
+<p>}</p>
+<p>#yesBtn:hover {</p>
+<p>transform: scale(1.1);</p>
+<p>box-shadow: 0 5px 15px rgba(0,0,0,0.2);</p>
+<p>}</p>
+<p>#noBtn {</p>
+<p>background: #ff4d88;</p>
+<p>color: white;</p>
+<p>}</p>
+<p>#noBtn:hover {</p>
+<p>transform: scale(1.1);</p>
+<p>}</p>
+<p>#playVideoBtn {</p>
+<p>display: none;</p>
+<p>background: #ffb6c1;</p>
+<p>color: white;</p>
+<p>margin-top: 20px;</p>
+<p>}</p>
+<p>#letterBtn {</p>
+<p>display: none;</p>
+<p>background: #ff69b4;</p>
+<p>color: white;</p>
+<p>margin-top: 20px;</p>
+<p>}</p>
+<p>video {</p>
+<p>display: none;</p>
+<p>width: 80vw;</p>
+<p>max-width: 600px;</p>
+<p>margin-top: 20px;</p>
+<p>border-radius: 15px;</p>
+<p>}</p>
+<p>/* Envelope &amp; letter */</p>
+<p>#envelopeContainer {</p>
+<p>display: none;</p>
+<p>position: fixed;</p>
+<p>top: 50%; left: 50%;</p>
+<p>transform: translate(-50%, -50%);</p>
+<p>width: 200px;</p>
+<p>height: 150px;</p>
+<p>perspective: 600px;</p>
+<p>z-index: 2000;</p>
+<p>}</p>
+<p>#envelope {</p>
+<p>width: 100%;</p>
+<p>height: 100%;</p>
+<p>background: #ffb6c1;</p>
+<p>border-radius: 10px;</p>
+<p>position: relative;</p>
+<p>transform-style: preserve-3d;</p>
+<p>transition: transform 1s;</p>
+<p>cursor: pointer;</p>
+<p>}</p>
+<p>#envelope.open {</p>
+<p>transform: rotateX(-180deg);</p>
+<p>}</p>
+<p>#letter {</p>
+<p>position: absolute;</p>
+<p>top: 0; left: 0;</p>
+<p>width: 100%; height: 100%;</p>
+<p>background: white;</p>
+<p>border-radius: 5px;</p>
+<p>display: flex;</p>
+<p>justify-content: center;</p>
+<p>align-items: center;</p>
+<p>font-size: 18px;</p>
+<p>padding: 10px;</p>
+<p>opacity: 0;</p>
+<p>transition: opacity 1s 0.5s;</p>
+<p>flex-direction: column;</p>
+<p>text-align: center;</p>
+<p>}</p>
+<p>#envelope.open #letter {</p>
+<p>opacity: 1;</p>
+<p>}</p>
+<p>&lt;/style&gt;</p>
+<p>&lt;/head&gt;</p>
+<p>&lt;body&gt;</p>
+<p>&lt;img id="cat" src="https://placekitten.com/300/300" alt="Cute Cat"&gt;</p>
+<p>&lt;h1&gt;Do you love me?&lt;/h1&gt;</p>
+<p>&lt;div id="buttonContainer"&gt;</p>
+<p>&lt;button class="btn" id="yesBtn" onclick="showPlayButton()"&gt;Yes&lt;/button&gt;</p>
+<p>&lt;button class="btn" id="noBtn" onmouseover="moveButton()"&gt;No&lt;/button&gt;</p>
+<p>&lt;/div&gt;</p>
+<p>&lt;video id="myVideo" controls&gt;</p>
+<p>&lt;source src="https://drive.google.com/uc?export=download&amp;id=1c3QjCr5ZwwfWVSkKgEqleTzlhnzIrU6C" type="video/mp4"&gt;</p>
+<p>Your browser does not support HTML video.</p>
+<p>&lt;/video&gt;</p>
+<p>&lt;button class="btn" id="playVideoBtn" onclick="playVideo()"&gt;Play Me&lt;/button&gt;</p>
+<p>&lt;button class="btn" id="letterBtn" onclick="showEnvelope()"&gt;Letter for You&lt;/button&gt;</p>
+<p>&lt;div id="envelopeContainer"&gt;</p>
+<p>&lt;div id="envelope" onclick="openLetter()"&gt;</p>
+<p>&lt;div id="letter"&gt;</p>
+<p>&lt;p&gt;Yes 💖&lt;/p&gt;</p>
+<p>&lt;p&gt;I&rsquo;ll be yours ❤️&lt;/p&gt;</p>
+<p>&lt;p&gt;&lt;strong&gt;From your loving gf&lt;/strong&gt;&lt;/p&gt;</p>
+<p>&lt;/div&gt;</p>
+<p>&lt;/div&gt;</p>
+<p>&lt;/div&gt;</p>
+<p>&lt;script&gt;</p>
+<p>function moveButton() {</p>
+<p>var button = document.getElementById("noBtn");</p>
+<p>var x = Math.random() * (window.innerWidth - button.offsetWidth);</p>
+<p>var y = Math.random() * (window.innerHeight - button.offsetHeight);</p>
+<p>button.style.position = "absolute";</p>
+<p>button.style.left = x + "px";</p>
+<p>button.style.top = y + "px";</p>
+<p>}</p>
+<p>function showPlayButton() {</p>
+<p>document.getElementById("playVideoBtn").style.display = "inline-block";</p>
+<p>}</p>
+<p>function playVideo() {</p>
+<p>var video = document.getElementById("myVideo");</p>
+<p>video.style.display = "block";</p>
+<p>video.play();</p>
+<p>document.getElementById("playVideoBtn").style.display = "none";</p>
+<p>video.onended = function() {</p>
+<p>document.getElementById("letterBtn").style.display = "inline-block";</p>
+<p>};</p>
+<p>}</p>
+<p>function showEnvelope() {</p>
+<p>document.getElementById("letterBtn").style.display = "none";</p>
+<p>document.getElementById("myVideo").style.display = "none";</p>
+<p>document.getElementById("envelopeContainer").style.display = "block";</p>
+<p>}</p>
+<p>function openLetter() {</p>
+<p>document.getElementById("envelope").classList.add("open");</p>
+<p>}</p>
+<p>&lt;/script&gt;</p>
+<p>&lt;/body&gt;</p>
+<p>&lt;/html&gt;</p>
